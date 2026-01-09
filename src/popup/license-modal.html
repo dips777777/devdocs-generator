@@ -1,0 +1,206 @@
+<!-- License activation modal -->
+<div id="license-modal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <button id="close-modal" class="close-btn">×</button>
+
+        <div class="modal-header">
+            <h2>🔓 Activate Premium</h2>
+            <p>Enter your license key to unlock all features</p>
+        </div>
+
+        <div class="modal-body">
+            <div class="premium-features">
+                <h3>Premium Features:</h3>
+                <ul>
+                    <li>✅ Export to PDF</li>
+                    <li>✅ Export to HTML</li>
+                    <li>✅ Export to JSON</li>
+                    <li>✅ Advanced analysis</li>
+                    <li>✅ Unlimited exports</li>
+                    <li>✅ Priority support</li>
+                </ul>
+            </div>
+
+            <div class="license-input-section">
+                <label for="license-key-input">License Key</label>
+                <input type="text" id="license-key-input" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" />
+                <button id="activate-license-btn" class="btn btn-primary">
+                    Activate License
+                </button>
+                <div id="license-message" class="message hidden"></div>
+            </div>
+
+            <div class="no-license">
+                <p>Don't have a license key?</p>
+                <button id="buy-premium-btn" class="btn btn-secondary">
+                    Get Premium - $9.99
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal.hidden {
+        display: none;
+    }
+
+    .modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-content {
+        position: relative;
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 32px;
+        color: #999;
+        cursor: pointer;
+        line-height: 1;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+    }
+
+    .close-btn:hover {
+        color: #333;
+    }
+
+    .modal-header {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .modal-header h2 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .modal-header p {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .premium-features {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    .premium-features h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .premium-features ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .premium-features li {
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    .license-input-section {
+        margin-bottom: 24px;
+    }
+
+    .license-input-section label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .license-input-section input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: monospace;
+        margin-bottom: 12px;
+    }
+
+    .license-input-section input:focus {
+        outline: none;
+        border-color: #6366f1;
+    }
+
+    .message {
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    .message.success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .message.error {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .no-license {
+        text-align: center;
+        padding-top: 24px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .no-license p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 12px;
+    }
+</style>
